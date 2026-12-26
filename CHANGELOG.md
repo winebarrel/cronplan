@@ -4,7 +4,7 @@
 
 ### Fixed
 
-* Fix `Next()`, `NextN()`, `Between()` and `Iter()` returning times earlier than `from` when `from` has seconds or nanoseconds. [pull#176](https://github.com/winebarrel/cronplan/pull/176)
+* Fix `Next()` returning times earlier than `from`. [pull#176](https://github.com/winebarrel/cronplan/pull/176)
 
 ## [2.1.3] - 2026-10-12
 
