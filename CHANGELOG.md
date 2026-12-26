@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.4] - 2026-12-26
+
+### Fixed
+
+* Fix `Next()` returning times earlier than `from`. [pull#176](https://github.com/winebarrel/cronplan/pull/176)
+
 ## [2.1.3] - 2026-10-12
 
 ### Fixed
