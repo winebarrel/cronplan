@@ -393,3 +393,44 @@ func TestNextN_0(t *testing.T) {
 	schedule := cron.NextN(time.Date(2022, 10, 10, 0, 0, 0, 0, time.UTC), 0)
 	assert.Equal([]time.Time{}, schedule)
 }
+
+func TestNext_FromWithSeconds(t *testing.T) {
+	assert := assert.New(t)
+
+	tt := []struct {
+		from     time.Time
+		expected time.Time
+	}{
+		{
+			from:     time.Date(2022, 10, 10, 10, 0, 30, 0, time.UTC),
+			expected: time.Date(2022, 10, 11, 10, 0, 0, 0, time.UTC),
+		},
+		{
+			from:     time.Date(2022, 10, 10, 10, 0, 0, 1, time.UTC),
+			expected: time.Date(2022, 10, 11, 10, 0, 0, 0, time.UTC),
+		},
+		{
+			from:     time.Date(2022, 10, 10, 9, 59, 59, 0, time.UTC),
+			expected: time.Date(2022, 10, 10, 10, 0, 0, 0, time.UTC),
+		},
+		{
+			from:     time.Date(2022, 10, 10, 10, 0, 0, 0, time.UTC),
+			expected: time.Date(2022, 10, 10, 10, 0, 0, 0, time.UTC),
+		},
+	}
+
+	for _, t := range tt {
+		cron, err := cronplan.Parse("0 10 * * ? *")
+		assert.NoError(err)
+		assert.Equal(t.expected, cron.Next(t.from))
+	}
+}
+
+func TestBetween_FromWithSeconds(t *testing.T) {
+	assert := assert.New(t)
+	cron, err := cronplan.Parse("0 10 * * ? *")
+	assert.NoError(err)
+	from := time.Date(2022, 10, 10, 10, 0, 30, 0, time.UTC)
+	to := time.Date(2022, 10, 12, 0, 0, 0, 0, time.UTC)
+	assert.Equal([]time.Time{time.Date(2022, 10, 11, 10, 0, 0, 0, time.UTC)}, cron.Between(from, to))
+}

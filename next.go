@@ -31,6 +31,12 @@ func (v *Expression) next0(from time.Time, to time.Time, n int) []time.Time {
 		return []time.Time{}
 	}
 
+	// Schedules have minute resolution. If from is not on a minute boundary,
+	// round it up so that no time earlier than from is returned.
+	if from.Second() != 0 || from.Nanosecond() != 0 {
+		from = time.Date(from.Year(), from.Month(), from.Day(), from.Hour(), from.Minute(), 0, 0, from.Location()).Add(time.Minute)
+	}
+
 	years := v.candidateYears(from)
 
 	if len(years) == 0 {
