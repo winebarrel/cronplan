@@ -11,6 +11,7 @@
     "github.com/winebarrel/cronplan/v2"
   ],
   "vulnerabilityAlerts": {
-    "enabled": "true"
-  }
+    "enabled": true
+  },
+  "automerge": true
 }
