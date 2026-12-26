@@ -7,6 +7,9 @@
 
 Cron expression parser for Amazon EventBridge.
 
+> [!NOTE]
+> Since v2.2.0, if `from` has seconds or nanoseconds, it is rounded up to the next minute.
+
 ### Try with curl
 
 ```sh
